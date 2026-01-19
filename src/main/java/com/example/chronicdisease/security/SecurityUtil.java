@@ -1,0 +1,16 @@
+package com.example.chronicdisease.security;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+public final class SecurityUtil {
+    private SecurityUtil() {}
+
+    public static UserPrincipal getCurrentUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof UserPrincipal)) {
+            return null;
+        }
+        return (UserPrincipal) auth.getPrincipal();
+    }
+}
